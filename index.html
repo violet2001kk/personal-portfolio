@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Violet Chen — Film Studies & Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Archivo:wght@400;500;600&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F2F4ED;
+    --paper-2:#FBFCF8;
+    --ink:#1B2A1E;
+    --ink-2:#4A5A4A;
+    --grey:#7E8B7A;
+    --line:#D2D8C8;
+    --slate:#3E6B47;
+    --measure:66ch;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Archivo', system-ui, sans-serif;
+    font-size:16px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  ::selection{background:var(--ink);color:var(--paper);}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important;}
+  }
+
+  /* ===== nature ambient animations ===== */
+  /* falling leaves — fixed layer drifting down the whole page */
+  .leaf-field{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden;}
+  .leaf{position:absolute;top:-40px;opacity:0;will-change:transform;}
+  .leaf svg{display:block;}
+  @keyframes leaffall{
+    0%{opacity:0;transform:translateY(-40px) translateX(0) rotate(0deg);}
+    8%{opacity:0.5;}
+    92%{opacity:0.5;}
+    100%{opacity:0;transform:translateY(102vh) translateX(80px) rotate(340deg);}
+  }
+  @keyframes leafsway{
+    0%,100%{margin-left:0;}
+    50%{margin-left:44px;}
+  }
+  .leaf .sway{animation:leafsway 4s ease-in-out infinite;}
+
+  /* birds — occasional flight across the top of a section */
+  .bird-flight{position:absolute;left:-80px;top:0;pointer-events:none;z-index:2;opacity:0;}
+  .bird{transform-origin:center;}
+  .bird .wing{animation:flap 0.5s ease-in-out infinite;transform-origin:center;transform-box:fill-box;}
+  .bird .wing-r{animation-delay:0s;}
+  @keyframes flap{
+    0%,100%{transform:rotate(0deg);}
+    50%{transform:rotate(-26deg);}
+  }
+  @keyframes birdcross{
+    0%{opacity:0;transform:translate(0,0);}
+    6%{opacity:0.55;}
+    94%{opacity:0.55;}
+    100%{opacity:0;transform:translate(112vw,-60px);}
+  }
+
+  /* tree silhouette divider between sections */
+  .tree-divider{grid-column:1 / -1;display:flex;justify-content:center;align-items:flex-end;height:120px;margin:20px 0;opacity:0.5;overflow:hidden;}
+  .tree-divider svg{height:120px;width:auto;}
+  .tree-divider .sway-branch{transform-origin:bottom center;transform-box:fill-box;animation:branchsway 6s ease-in-out infinite;}
+  @keyframes branchsway{0%,100%{transform:rotate(-1.2deg);}50%{transform:rotate(1.2deg);}}
+
+  @media (prefers-reduced-motion:reduce){
+    .leaf-field,.bird-flight{display:none;}
+  }
+
+  .mono{font-family:'Space Mono',monospace;letter-spacing:0.02em;}
+
+  /* wall-label eyebrow */
+  .label{
+    font-family:'Space Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--grey);
+  }
+
+  a{color:inherit;}
+
+  /* grid shell — asymmetric 12-col */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(12,1fr);
+    gap:24px;
+    max-width:1280px;
+    margin:0 auto;
+    padding:0 40px;
+  }
+  section{padding:130px 0;}
+  @media (max-width:820px){
+    .grid{padding:0 22px;gap:16px;}
+    section{padding:84px 0;}
+  }
+
+  /* ---------- nav ---------- */
+  section[id],footer[id],#top{scroll-margin-top:72px;}
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 40px;
+    background:rgba(247,247,245,0);
+    transition:background .4s ease,border-color .4s ease,padding .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  .nav.scrolled{
+    background:rgba(247,247,245,0.9);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    padding:13px 40px;
+  }
+  .nav-brand{
+    font-family:'Fraunces',serif;font-style:italic;
+    font-size:18px;text-decoration:none;letter-spacing:-0.01em;
+  }
+  .nav-links{display:flex;gap:30px;}
+  .nav-links a{
+    font-family:'Space Mono',monospace;
+    font-size:11px;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--ink-2);text-decoration:none;transition:color .25s;
+  }
+  .nav-links a:hover{color:var(--slate);}
+  .lang-toggle{
+    font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.08em;
+    color:var(--slate);background:none;border:1px solid var(--line);
+    padding:3px 9px;cursor:pointer;transition:border-color .25s,color .25s;
+    text-transform:uppercase;
+  }
+  .lang-toggle:hover{border-color:var(--slate);color:var(--slate);}
+  .nav-toggle{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px;}
+  .nav-toggle span{width:22px;height:1.5px;background:var(--ink);display:block;transition:.3s;}
+  @media (max-width:820px){
+    .nav{padding:16px 22px;}
+    .nav.scrolled{padding:12px 22px;}
+    .nav-toggle{display:flex;}
+    .nav-links{
+      position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+      background:var(--paper);border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .35s ease;
+    }
+    .nav-links.open{max-height:340px;}
+    .nav-links a{padding:16px 22px;border-top:1px solid var(--line);font-size:12px;}
+    .nav-toggle.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+    .nav-toggle.open span:nth-child(2){opacity:0;}
+    .nav-toggle.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:grid;
+    grid-template-columns:repeat(12,1fr);
+    gap:24px;
+    max-width:1280px;margin:0 auto;padding:0 40px;
+    align-content:center;
+    position:relative;
+  }
+  .hero-bg{
+    position:absolute;inset:0;left:50%;transform:translateX(-50%);
+    width:100vw;height:100%;
+    z-index:0;pointer-events:none;overflow:hidden;
+  }
+  .hero-bg svg{width:100%;height:100%;display:block;}
+  .hero > *:not(.hero-bg){position:relative;z-index:1;}
+  .hero-bg .drift-slow{animation:driftslow 40s ease-in-out infinite;transform-origin:1080px 360px;transform-box:fill-box;}
+  .hero-bg .drift-rev{animation:driftrev 34s ease-in-out infinite;transform-origin:240px 620px;transform-box:fill-box;}
+  .hero-bg .sway-vine{animation:vinesway 9s ease-in-out infinite;transform-origin:top center;transform-box:fill-box;}
+  @keyframes driftslow{0%,100%{transform:scale(1) rotate(0deg);}50%{transform:scale(1.05) rotate(4deg);}}
+  @keyframes driftrev{0%,100%{transform:scale(1) rotate(0deg);}50%{transform:scale(1.08) rotate(-6deg);}}
+  @keyframes vinesway{0%,100%{transform:rotate(-1.5deg);}50%{transform:rotate(1.5deg);}}
+  @media (prefers-reduced-motion:reduce){
+    .hero-bg .drift-slow,.hero-bg .drift-rev,.hero-bg .sway-vine{animation:none;}
+  }
+  @media (max-width:820px){.hero{padding:0 22px;gap:16px;min-height:92vh;}}
+  .hero-index{
+    grid-column:1 / 3;
+    align-self:start;
+    padding-top:140px;
+  }
+  .hero-main{grid-column:3 / 12;}
+  @media (max-width:820px){
+    .hero-index{grid-column:1 / -1;padding-top:120px;}
+    .hero-main{grid-column:1 / -1;}
+  }
+  .hero-main h1{
+    font-family:'Fraunces',serif;
+    font-weight:300;
+    font-size:clamp(52px,10.5vw,148px);
+    line-height:0.92;
+    letter-spacing:-0.025em;
+  }
+  .hero-main h1 em{font-style:italic;}
+  .hero-main h1 .decode{display:inline-block;min-height:0.92em;}
+  .hero-sub{
+    margin-top:44px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    max-width:760px;
+  }
+  @media (max-width:640px){.hero-sub{grid-template-columns:1fr;gap:20px;}}
+  .hero-sub p{color:var(--ink-2);font-size:16px;max-width:42ch;}
+  .hero-role{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.06em;color:var(--ink);text-transform:uppercase;line-height:1.9;}
+  .hero-role .decode-sub{display:inline-block;min-height:1.9em;}
+
+  /* scroll tick */
+  /* music button — player-control style */
+  .music-btn{
+    position:absolute;bottom:56px;left:50%;transform:translateX(-50%);z-index:3;
+    display:flex;align-items:center;gap:11px;
+    background:none;border:none;padding:0;cursor:pointer;
+  }
+  .music-icon{
+    display:flex;align-items:center;justify-content:center;
+    width:34px;height:34px;
+    border:1px solid var(--ink);border-radius:4px;
+    color:var(--ink);
+    transition:background .25s ease,color .25s ease,border-color .25s ease;
+  }
+  .music-btn:hover .music-icon{background:var(--slate);border-color:var(--slate);color:var(--paper);}
+  .music-btn.playing .music-icon{background:var(--slate);border-color:var(--slate);color:var(--paper);}
+  .music-icon .ic-pause{display:none;}
+  .music-btn.playing .ic-play{display:none;}
+  .music-btn.playing .ic-pause{display:block;}
+  .music-label{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-2);}
+  @media (max-width:820px){.music-btn{bottom:40px;}}
+
+  /* hero projector animation */
+  .hero-projector{
+    grid-column:8 / 13;
+    align-self:center;
+    justify-self:end;
+    width:100%;max-width:340px;
+    margin-top:20px;
+  }
+  .hero-projector svg{width:100%;height:auto;overflow:visible;}
+  @media (max-width:820px){
+    .hero-projector{grid-column:1 / -1;justify-self:start;max-width:260px;margin-top:40px;opacity:0.9;}
+  }
+  .reel{transform-origin:center;transform-box:fill-box;}
+  .reel-feed{animation:reelspin 6s linear infinite;}
+  .reel-takeup{animation:reelspin 4s linear infinite;}
+  @keyframes reelspin{to{transform:rotate(360deg);}}
+  .filmstrip rect{animation:none;}
+  .filmstrip g rect{animation:filmrun 0.9s steps(1) infinite;}
+  @keyframes filmrun{0%,100%{opacity:1;}50%{opacity:0.35;}}
+  .beam{animation:flicker 0.18s steps(2) infinite;transform-origin:225px 143px;transform-box:fill-box;}
+  @keyframes flicker{0%{opacity:0.32;}50%{opacity:0.14;}100%{opacity:0.28;}}
+  @media (prefers-reduced-motion:reduce){
+    .reel-feed,.reel-takeup,.filmstrip g rect,.beam{animation:none;}
+    .beam{opacity:0.24;}
+  }
+
+  /* ---------- section header (wall label) ---------- */
+  .sec-head{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:baseline;margin-bottom:64px;gap:20px;flex-wrap:wrap;}
+  .sec-head .h-left{display:flex;align-items:baseline;gap:20px;}
+  .sec-head h2{
+    font-family:'Fraunces',serif;font-weight:300;
+    font-size:clamp(30px,4.4vw,54px);letter-spacing:-0.02em;line-height:1;
+  }
+  .sec-num{font-family:'Space Mono',monospace;font-size:12px;color:var(--slate);}
+
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .9s ease,transform .9s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  /* staggered fade — children reveal one after another */
+  .stagger > *{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;}
+  .stagger.in > *{opacity:1;transform:translateY(0);}
+  .stagger.in > *:nth-child(1){transition-delay:.05s;}
+  .stagger.in > *:nth-child(2){transition-delay:.18s;}
+  .stagger.in > *:nth-child(3){transition-delay:.31s;}
+  .stagger.in > *:nth-child(4){transition-delay:.44s;}
+  .stagger.in > *:nth-child(5){transition-delay:.57s;}
+  .stagger.in > *:nth-child(6){transition-delay:.70s;}
+  @media (prefers-reduced-motion:reduce){
+    .stagger > *{opacity:1;transform:none;transition:none;}
+  }
+
+  /* ---------- about ---------- */
+  .about-lede{grid-column:4 / 10;}
+  @media (max-width:820px){.about-lede{grid-column:1 / -1;}}
+  .about-lede h3{
+    font-family:'Fraunces',serif;font-weight:300;font-style:italic;
+    font-size:clamp(24px,3.4vw,38px);line-height:1.25;letter-spacing:-0.01em;
+    margin-bottom:36px;
+  }
+  .about-lede p{color:var(--ink-2);margin-bottom:20px;max-width:54ch;}
+  .about-meta{grid-column:10 / 13;padding-top:8px;}
+  @media (max-width:820px){.about-meta{grid-column:1 / -1;margin-top:24px;}}
+  .about-meta .row{border-top:1px solid var(--line);padding:14px 0;}
+  .about-meta .row .k{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--grey);display:block;margin-bottom:4px;}
+  .about-meta .row .v{font-size:14px;}
+
+  /* ---------- cv / index list ---------- */
+  .cv-col{grid-column:span 6;}
+  @media (max-width:820px){.cv-col{grid-column:1 / -1;}}
+  .cv-col + .cv-col{margin-top:0;}
+  .cv-group-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--slate);padding-bottom:14px;border-bottom:1px solid var(--ink);margin-bottom:8px;}
+  .cv-item{padding:22px 0;border-bottom:1px solid var(--line);}
+  .cv-item .top{display:flex;justify-content:space-between;gap:16px;align-items:baseline;margin-bottom:6px;}
+  .cv-item .top .t{font-family:'Fraunces',serif;font-style:italic;font-size:18px;line-height:1.3;}
+  .cv-item .top .d{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--grey);white-space:nowrap;}
+  .cv-item p{font-size:14px;color:var(--ink-2);max-width:48ch;}
+  .cv-item p.cv-honor{margin-top:6px;font-family:'Fraunces',serif;font-style:italic;font-size:13px;color:var(--grey);}
+
+  /* ---------- film ---------- */
+  .film-list{grid-column:1 / -1;border-top:1px solid var(--ink);}
+  .film-row{
+    display:grid;grid-template-columns:44px 1fr auto;gap:24px;align-items:baseline;
+    padding:28px 0;border-bottom:1px solid var(--line);
+    transition:padding-left .4s ease;
+  }
+  .film-row:hover{padding-left:14px;}
+  .film-row .n{font-family:'Space Mono',monospace;font-size:12px;color:var(--grey);}
+  .film-row .ft{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(20px,2.6vw,28px);font-weight:300;}
+  .film-row .fm{font-family:'Space Mono',monospace;font-size:10.5px;color:var(--grey);text-align:right;max-width:34ch;}
+  .film-row .fm a{color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .25s,color .25s;}
+  .film-row .fm a:hover{color:var(--slate);border-color:var(--slate);}
+  @media (max-width:640px){
+    .film-row{grid-template-columns:32px 1fr;}
+    .film-row .fm{grid-column:1 / -1;padding-left:56px;text-align:left;margin-top:6px;}
+  }
+
+  /* statement — asymmetric pull */
+  .statement{grid-column:1 / -1;margin-top:90px;display:grid;grid-template-columns:repeat(12,1fr);gap:24px;align-items:start;}
+  .statement .st-label{grid-column:1 / 3;}
+  .statement .st-body{grid-column:4 / 9;}
+  .statement .st-image{grid-column:9 / 13;align-self:end;}
+  .statement .st-image img{width:100%;display:block;}
+  .statement .st-image figcaption{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--grey);padding-top:10px;}
+  @media (max-width:820px){.statement{gap:16px;}.statement .st-label{grid-column:1 / -1;margin-bottom:16px;}.statement .st-body{grid-column:1 / -1;}.statement .st-image{grid-column:1 / -1;margin-top:28px;max-width:420px;}}
+  .statement .st-body p{
+    font-family:'Fraunces',serif;font-weight:300;font-style:italic;
+    font-size:clamp(17px,2.1vw,24px);line-height:1.5;letter-spacing:-0.01em;
+  }
+  .statement .st-body p em{font-style:italic;color:var(--slate);}
+
+  /* stills — 3d carousel */
+  .stills{grid-column:1 / -1;margin-top:90px;}
+  .stills-head{margin-bottom:8px;}
+  .stills-hint{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--grey);margin-bottom:36px;}
+  .carousel-stage{
+    position:relative;height:440px;width:100%;overflow:hidden;
+    perspective:1100px;
+  }
+  @media (max-width:640px){.carousel-stage{height:320px;}}
+  .carousel-spin{
+    position:absolute;inset:0;margin:auto;
+    width:408px;height:auto;
+    transform-style:preserve-3d;
+    cursor:grab;
+    touch-action:pan-y;
+  }
+  @media (max-width:640px){.carousel-spin{width:276px;}}
+  .carousel-spin.grabbing{cursor:grabbing;}
+  .carousel-face{
+    position:absolute;top:50%;left:50%;
+    width:408px;margin:-115px 0 0 -204px;
+    backface-visibility:hidden;
+  }
+  @media (max-width:640px){.carousel-face{width:276px;margin:-78px 0 0 -138px;}}
+  .carousel-face img{
+    width:100%;display:block;aspect-ratio:16/9;object-fit:cover;
+    border:1px solid var(--line);
+    transition:filter .4s ease;
+    -webkit-user-drag:none;user-select:none;
+  }
+  .carousel-face:hover img{filter:brightness(1.05);}
+  .carousel-cap{
+    font-family:'Space Mono',monospace;font-size:9px;letter-spacing:0.06em;
+    text-transform:uppercase;color:var(--grey);padding-top:8px;text-align:center;
+  }
+  /* lightbox */
+  .lightbox{
+    position:fixed;inset:0;z-index:200;
+    background:rgba(20,20,20,0.86);
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;pointer-events:none;transition:opacity .4s ease;
+    padding:5vw;
+  }
+  .lightbox.open{opacity:1;pointer-events:auto;}
+  .lightbox figure{max-width:92vw;max-height:88vh;transform:scale(.92);transition:transform .4s cubic-bezier(.2,.7,.2,1);}
+  .lightbox.open figure{transform:scale(1);}
+  .lightbox img{max-width:100%;max-height:82vh;display:block;}
+  .lightbox figcaption{font-family:'Fraunces',serif;font-style:italic;font-size:14px;color:var(--paper);padding-top:14px;text-align:center;}
+  .lightbox-close{position:absolute;top:26px;right:32px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:0.1em;color:var(--paper);background:none;border:none;cursor:pointer;text-transform:uppercase;}
+  /* static fallback grid for reduced-motion / no-JS */
+  .stills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 24px;}
+  @media (max-width:640px){.stills-grid{grid-template-columns:1fr;}}
+  .still{position:relative;overflow:hidden;}
+  .still img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;}
+  .still figcaption{font-family:'Fraunces',serif;font-style:italic;font-size:13px;color:var(--ink-2);padding-top:10px;}
+
+  /* ---------- photography — staggered gallery hang ---------- */
+  .ph-group{grid-column:1 / -1;margin-bottom:20px;}
+  .ph-group-label{display:flex;align-items:baseline;gap:16px;margin-bottom:36px;padding-bottom:12px;border-bottom:1px solid var(--line);}
+  .ph-group-label .gl{font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:26px;}
+  .ph-group-label .gc{font-family:'Space Mono',monospace;font-size:11px;color:var(--slate);}
+
+  .hang{column-count:2;column-gap:32px;}
+  .plate{position:relative;overflow:hidden;background:var(--paper);break-inside:avoid;margin-bottom:32px;display:inline-block;width:100%;}
+  .plate img{width:100%;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);}
+  .plate:hover img{transform:scale(1.04);}
+  .plate figcaption{
+    font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.08em;
+    color:var(--grey);text-transform:uppercase;padding-top:10px;display:flex;justify-content:space-between;
+  }
+  .plate figcaption span:last-child{transition:color .3s ease;}
+  .plate:hover figcaption span:last-child{color:var(--slate);}
+  /* editorial rhythm — a few plates inset to break the column edge, varied vertical starts */
+  .plate.inset{padding:0 40px;}
+  .plate.lift{margin-top:-40px;}
+  .plate.sink{margin-top:40px;}
+  .ph-group:nth-of-type(1) .hang .plate:first-child,
+  .ph-group .hang{column-fill:balance;}
+  @media (max-width:820px){
+    .hang{column-count:1;}
+    .plate.inset{padding:0;}
+    .plate.lift,.plate.sink{margin-top:0;}
+  }
+
+  /* ---------- skills ---------- */
+  .sk-col{grid-column:span 3;}
+  @media (max-width:820px){.sk-col{grid-column:span 6;}}
+  @media (max-width:560px){.sk-col{grid-column:1 / -1;}}
+  .sk-label{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--slate);margin-bottom:18px;padding-bottom:10px;border-bottom:1px solid var(--ink);}
+  .sk-list{display:flex;flex-direction:column;gap:4px;}
+  .sk-list span{font-family:'Fraunces',serif;font-size:17px;font-weight:300;color:var(--ink-2);transition:color .2s;}
+  .sk-col:hover .sk-list span{color:var(--ink);}
+
+  /* ---------- writing ---------- */
+  .wr-list{grid-column:1 / -1;border-top:1px solid var(--ink);}
+  .wr-row{display:grid;grid-template-columns:44px 1fr;gap:0 24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--line);}
+  .wr-row .n{font-family:'Space Mono',monospace;font-size:12px;color:var(--grey);grid-row:1 / span 2;}
+  .wr-row .t{font-family:'Fraunces',serif;font-style:italic;font-size:20px;font-weight:300;line-height:1.3;transition:color .3s ease;}
+  .wr-row:hover .t{color:var(--slate);}
+  .wr-row .s{font-size:14px;color:var(--ink-2);max-width:64ch;padding-top:10px;}
+  .wr-row .wr-date{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:0.06em;text-transform:uppercase;color:var(--grey);padding-top:12px;}
+  .wr-note{grid-column:1 / -1;margin-top:24px;font-family:'Space Mono',monospace;font-size:11px;color:var(--grey);}
+
+  /* ---------- footer ---------- */
+  footer{padding:120px 0 56px;border-top:1px solid var(--line);margin-top:40px;}
+  .foot-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;max-width:1280px;margin:0 auto;padding:0 40px;}
+  @media (max-width:820px){.foot-grid{padding:0 22px;gap:16px;}}
+  .foot-h{grid-column:1 / 9;}
+  @media (max-width:820px){.foot-h{grid-column:1 / -1;}}
+  .foot-h h2{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(30px,5.5vw,64px);line-height:1.05;letter-spacing:-0.02em;}
+  .foot-h h2 em{font-style:italic;}
+  .foot-contact{grid-column:9 / 13;align-self:end;}
+  @media (max-width:820px){.foot-contact{grid-column:1 / -1;margin-top:32px;}}
+  .foot-contact a{font-family:'Space Mono',monospace;font-size:14px;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:3px;transition:color .3s ease,border-color .3s ease;}
+  .foot-contact a:hover{color:var(--slate);border-color:var(--slate);}
+  .foot-meta{grid-column:1 / -1;margin-top:80px;display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:10px;letter-spacing:0.04em;color:var(--grey);text-transform:uppercase;flex-wrap:wrap;gap:10px;}
+</style>
+</head>
+<body>
+
+<div class="leaf-field" id="leafField" aria-hidden="true"></div>
+
+<nav class="nav" id="siteNav">
+  <a href="#top" class="nav-brand">Violet Chen</a>
+  <button class="nav-toggle" id="navToggle" aria-label="Menu"><span></span><span></span><span></span></button>
+  <div class="nav-links" id="navLinks">
+    <a href="#about" data-i18n="nav_about">About</a>
+    <a href="#cv" data-i18n="nav_cv">CV</a>
+    <a href="#writing" data-i18n="nav_writing">Writing</a>
+    <a href="#film" data-i18n="nav_film">Film</a>
+    <a href="#photography" data-i18n="nav_photo">Photography</a>
+    <a href="#skills" data-i18n="nav_skills">Skills</a>
+    <a href="#contact" data-i18n="nav_contact">Contact</a>
+    <button class="lang-toggle" id="langToggle" aria-label="Switch language">中文</button>
+  </div>
+</nav>
+
+<span id="top"></span>
+
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <defs>
+        <radialGradient id="warmglow" cx="72%" cy="40%" r="55%">
+          <stop offset="0%" stop-color="#C67A3E" stop-opacity="0.16"/>
+          <stop offset="45%" stop-color="#8A7A3E" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#3E6B47" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="coolglow" cx="18%" cy="72%" r="50%">
+          <stop offset="0%" stop-color="#3E6B47" stop-opacity="0.12"/>
+          <stop offset="100%" stop-color="#3E6B47" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#warmglow)"/>
+      <rect width="1440" height="900" fill="url(#coolglow)"/>
+      <!-- topographic contour rings, right -->
+      <g stroke="#3E6B47" stroke-width="1" opacity="0.14" class="drift-slow">
+        <ellipse cx="1080" cy="360" rx="60" ry="46"/>
+        <ellipse cx="1080" cy="360" rx="110" ry="86"/>
+        <ellipse cx="1080" cy="360" rx="168" ry="132"/>
+        <ellipse cx="1080" cy="360" rx="232" ry="184"/>
+        <ellipse cx="1080" cy="360" rx="300" ry="240"/>
+        <ellipse cx="1080" cy="360" rx="372" ry="300"/>
+      </g>
+      <!-- tree-ring spiral, lower left -->
+      <g stroke="#C67A3E" stroke-width="1.1" opacity="0.13" class="drift-rev">
+        <path d="M240 620 m0 0 a10 10 0 1 1 20 4 a26 24 0 1 1 -46 -8 a44 40 0 1 1 76 14 a62 56 0 1 1 -104 -18 a80 72 0 1 1 130 24"/>
+      </g>
+      <!-- organic contour blobs, faint -->
+      <g stroke="#5E7A4E" stroke-width="1" opacity="0.1">
+        <path d="M420 180 C540 120 700 160 760 260 C820 360 720 460 600 440 C480 420 340 400 360 300 C372 236 360 216 420 180 Z"/>
+        <path d="M470 210 C560 170 670 200 716 274 C760 346 690 420 600 404 C512 388 410 372 424 300 C432 254 428 236 470 210 Z"/>
+      </g>
+      <!-- hanging vine of beads, right edge -->
+      <g stroke="#7E8B7A" stroke-width="1.4" opacity="0.16" class="sway-vine">
+        <path d="M1320 -20 C1330 120 1300 240 1330 380 C1352 480 1320 560 1340 660"/>
+        <g fill="#7E8B7A">
+          <circle cx="1324" cy="60" r="4"/><circle cx="1318" cy="110" r="4"/><circle cx="1326" cy="160" r="4"/>
+          <circle cx="1316" cy="212" r="4"/><circle cx="1330" cy="262" r="4"/><circle cx="1322" cy="316" r="4"/>
+          <circle cx="1334" cy="366" r="4"/><circle cx="1326" cy="420" r="4"/><circle cx="1332" cy="474" r="4"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-index label">
+    Portfolio<br>2026
+  </div>
+  <div class="hero-main">
+    <h1><span class="decode" data-text="Violet"></span><br><em class="decode" data-text="Chen"></em></h1>
+    <div class="hero-sub">
+      <div class="hero-role"><span class="decode-sub" data-text="Film Studies"></span><br><span class="decode-sub" data-text="Photography"></span><br><span class="decode-sub" data-text="Documentary"></span></div>
+      <p data-i18n="hero_tagline">Reading and photographing the Asian diaspora on screen — where migration, memory, and the moving image meet.</p>
+    </div>
+  </div>
+  <div class="hero-projector" aria-hidden="true">
+    <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <!-- feed reel (left, larger) -->
+      <g class="reel reel-feed">
+        <circle cx="80" cy="70" r="34" stroke="var(--ink)" stroke-width="1.4"/>
+        <circle cx="80" cy="70" r="7" fill="var(--ink)"/>
+        <circle cx="80" cy="70" r="27" stroke="var(--line)" stroke-width="1"/>
+        <g stroke="var(--ink)" stroke-width="1.2">
+          <line x1="80" y1="43" x2="80" y2="55"/>
+          <line x1="80" y1="85" x2="80" y2="97"/>
+          <line x1="53" y1="70" x2="65" y2="70"/>
+          <line x1="95" y1="70" x2="107" y2="70"/>
+          <line x1="61" y1="51" x2="69" y2="59"/>
+          <line x1="91" y1="81" x2="99" y2="89"/>
+          <line x1="99" y1="51" x2="91" y2="59"/>
+          <line x1="69" y1="81" x2="61" y2="89"/>
+        </g>
+      </g>
+      <!-- take-up reel (right, smaller) -->
+      <g class="reel reel-takeup">
+        <circle cx="178" cy="86" r="26" stroke="var(--ink)" stroke-width="1.4"/>
+        <circle cx="178" cy="86" r="6" fill="var(--ink)"/>
+        <circle cx="178" cy="86" r="20" stroke="var(--line)" stroke-width="1"/>
+        <g stroke="var(--ink)" stroke-width="1.2">
+          <line x1="178" y1="66" x2="178" y2="76"/>
+          <line x1="178" y1="96" x2="178" y2="106"/>
+          <line x1="158" y1="86" x2="168" y2="86"/>
+          <line x1="188" y1="86" x2="198" y2="86"/>
+          <line x1="164" y1="72" x2="171" y2="79"/>
+          <line x1="185" y1="93" x2="192" y2="100"/>
+        </g>
+      </g>
+      <!-- projector body -->
+      <rect x="112" y="120" width="96" height="46" rx="3" stroke="var(--ink)" stroke-width="1.4"/>
+      <!-- lens -->
+      <rect x="205" y="132" width="20" height="22" rx="2" stroke="var(--ink)" stroke-width="1.4"/>
+      <!-- light beam -->
+      <path class="beam" d="M225 143 L258 128 L258 158 Z" fill="var(--slate)"/>
+      <!-- film path from feed reel into body -->
+      <path d="M80 104 Q80 128 112 132" stroke="var(--line)" stroke-width="1"/>
+      <!-- film strip running along the top between reels -->
+      <g class="filmstrip">
+        <rect x="96" y="34" width="120" height="16" stroke="var(--ink)" stroke-width="1" fill="none"/>
+        <g fill="var(--ink)">
+          <rect x="100" y="37" width="4" height="4"/>
+          <rect x="100" y="45" width="4" height="4"/>
+          <rect x="112" y="37" width="4" height="4"/>
+          <rect x="112" y="45" width="4" height="4"/>
+          <rect x="124" y="37" width="4" height="4"/>
+          <rect x="124" y="45" width="4" height="4"/>
+          <rect x="136" y="37" width="4" height="4"/>
+          <rect x="136" y="45" width="4" height="4"/>
+          <rect x="148" y="37" width="4" height="4"/>
+          <rect x="148" y="45" width="4" height="4"/>
+          <rect x="160" y="37" width="4" height="4"/>
+          <rect x="160" y="45" width="4" height="4"/>
+          <rect x="172" y="37" width="4" height="4"/>
+          <rect x="172" y="45" width="4" height="4"/>
+          <rect x="184" y="37" width="4" height="4"/>
+          <rect x="184" y="45" width="4" height="4"/>
+          <rect x="196" y="37" width="4" height="4"/>
+          <rect x="196" y="45" width="4" height="4"/>
+          <rect x="208" y="37" width="4" height="4"/>
+          <rect x="208" y="45" width="4" height="4"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+  <button class="music-btn" id="musicBtn" aria-label="Play ambient music" aria-pressed="false">
+    <span class="music-icon">
+      <svg class="ic-play" viewBox="0 0 24 24" width="13" height="13" fill="none"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+      <svg class="ic-pause" viewBox="0 0 24 24" width="13" height="13" fill="none"><rect x="6" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg>
+    </span>
+    <span class="music-label" data-i18n="music_off">Sound</span>
+  </button>
+  <audio id="ambientAudio" loop preload="none">
+    <source src="images/ambient.mp3" type="audio/mpeg">
+  </audio>
+</header>
+
+<section class="grid" id="about">
+  <div class="sec-head reveal">
+    <div class="h-left"><span class="sec-num">01</span><span class="label" data-i18n="lbl_about">About</span></div>
+  </div>
+  <div class="about-lede reveal">
+    <h3 data-i18n="about_h3">Watching, writing, and shooting from somewhere in between.</h3>
+    <p data-i18n="about_p1">I work on Asian diasporic cinema. What pulls me in are films made in the gap — between where you came from and where you ended up, between the language you grew up in and the one you now think in. I keep looking for where that gap shows up on screen: an accent that won't smooth out, a past that keeps interrupting the present, a story about leaving that can't quite give up on going back.</p>
+    <p data-i18n="about_p2">I photograph for the same reason, more or less. Mostly I shoot what I pass through — the view from a train, a crowded family table, a room I'm sleeping in for just one night. The pictures tend to ask what my research asks, only they don't argue; they just look. I've never really seen the two as separate. Both are ways of paying attention to how people live between places.</p>
+  </div>
+  <div class="about-meta reveal">
+    <div class="row"><span class="k" data-i18n="k_focus">Focus</span><span class="v" data-i18n="v_focus">Asian diasporic & transnational cinema</span></div>
+    <div class="row"><span class="k" data-i18n="k_research">Research Interest</span><span class="v" data-i18n="v_research">Film studies, transnationalism, multilingualism, film production</span></div>
+    <div class="row"><span class="k" data-i18n="k_based">Based</span><span class="v" data-i18n="v_based">Duke University, North Carolina</span></div>
+  </div>
+</section>
+
+<section class="grid" id="cv">
+  <div class="sec-head reveal">
+    <div class="h-left"><span class="sec-num">02</span><span class="label" data-i18n="lbl_cv">Curriculum Vitae</span></div>
+    <h2 data-i18n="h_background">Background</h2>
+  </div>
+
+  <div class="cv-col reveal" style="transition-delay:.1s;">
+    <div class="cv-group-label" data-i18n="cv_education">Education</div>
+    <div class="cv-item">
+      <div class="top"><span class="t">Duke University</span><span class="d">2025 — </span></div>
+      <p data-i18n="cv_duke_deg">M.A., Critical Asian &amp; Middle Eastern Studies.</p>
+      <p class="cv-honor" data-i18n="cv_duke_hon">Chu Deng Chinese and Sinophone Cultures Memorial Fellowship</p>
+    </div>
+    <div class="cv-item">
+      <div class="top"><span class="t">Boston University</span><span class="d">2021 — 25</span></div>
+      <p data-i18n="cv_bu_deg">B.A. Cinema &amp; Media Studies (Honors), B.S. Film &amp; Television.</p>
+      <p class="cv-honor" data-i18n="cv_bu_hon">Dean's List; College Prize for Cinema &amp; Media Studies</p>
+    </div>
+  </div>
+
+  <div class="cv-col reveal" style="transition-delay:.25s;">
+    <div class="cv-group-label" data-i18n="cv_festivals">Festivals &amp; Volunteer</div>
+    <div class="cv-item">
+      <div class="top"><span class="t">Full Frame Doc. Festival</span><span class="d">2026</span></div>
+      <p data-i18n="cv_ff">Front-of-house and guest services, Durham NC.</p>
+    </div>
+    <div class="cv-item">
+      <div class="top"><span class="t">Shanghai Int'l Film Festival</span><span class="d">2024</span></div>
+      <p data-i18n="cv_siff">Reception for the Asian New Talent Award; support for visiting crews and international guests.</p>
+    </div>
+  </div>
+
+  <div class="cv-col reveal" style="transition-delay:.4s;">
+    <div class="cv-group-label" data-i18n="cv_association">Association</div>
+    <div class="cv-item">
+      <div class="top"><span class="t">Global Perspectives, BU</span><span class="d">2023 — </span></div>
+      <p data-i18n="cv_gp">Deputy Head. Directed and edited documentaries and short films on cross-cultural exchange; ran the association's channels.</p>
+    </div>
+  </div>
+</section>
+
+<section class="grid" id="writing">
+  <div class="sec-head reveal">
+    <div class="h-left"><span class="sec-num">03</span><span class="label" data-i18n="lbl_screening">Screening Notes</span></div>
+    <h2 data-i18n="h_writing">Writing</h2>
+  </div>
+  <div class="wr-list reveal stagger">
+    <div class="wr-row">
+      <span class="n">01</span>
+      <span class="t">Disposable Bodies: Biopower, Organ Transplantation, and Death in Park Chan-wook's Sympathy for Mr. Vengeance</span>
+      <span class="s" data-i18n="wr_s1">Reading Park's aesthetic of excess through Foucault's biopower, this essay argues that the film turns the body into the site where the anxieties of neoliberal South Korea become visible — where health is a class privilege and vengeance returns death to visibility from below.</span>
+      <span class="wr-date">March 2026</span>
+    </div>
+    <div class="wr-row">
+      <span class="n">02</span>
+      <span class="t">John Woo's Auteur Cinema: Hyperkinetic Violence, Wounded Homosociality, and Hong Kong Anxiety in The Killer</span>
+      <span class="s" data-i18n="wr_s2">On how Woo's stylized violence first intensifies the homosocial bond between his male protagonists and then violently forecloses it — a suspended cinematic pleasure that registers Hong Kong's precarious identity on the eve of the 1997 handover.</span>
+      <span class="wr-date">April 2026</span>
+    </div>
+    <div class="wr-row">
+      <span class="n">03</span>
+      <span class="t">Afro-Asia Intimacy and the Politics of Space: From Oakland to the Mississippi Delta</span>
+      <span class="s" data-i18n="wr_s3">Comparing Romeo Must Die and Mississippi Masala, this essay treats space as a racial technology — showing how urban surveillance forecloses interracial desire while the rural South, decentering whiteness, opens room for eroticism and cross-racial alliance.</span>
+      <span class="wr-date">Summer 2026 · Ongoing</span>
+    </div>
+    <div class="wr-row">
+      <span class="n">04</span>
+      <span class="t">The Exotic Yellow Body</span>
+      <span class="s" data-i18n="wr_s4">On the hypersexualization of Asian female characters in Hollywood, read through Said's Orientalism.</span>
+      <span class="wr-date">Bowdoin Journal of Cinema</span>
+    </div>
+    <div class="wr-row">
+      <span class="n">05</span>
+      <span class="t">Assimilation & Alienation</span>
+      <span class="s" data-i18n="wr_s5">On the racial emasculation of Asian male characters, and how Ang Lee and Gregg Araki cater to or subvert it.</span>
+      <span class="wr-date">Honors Thesis</span>
+    </div>
+  </div>
+</section>
+
+<div class="grid"><div class="tree-divider reveal" aria-hidden="true">
+  <svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="100" y1="120" x2="100" y2="72" stroke="var(--ink)" stroke-width="2.4"/>
+    <g class="sway-branch">
+      <path d="M100 78 C88 66 78 60 70 50 M100 84 C112 72 122 66 132 56 M100 66 C92 54 86 44 84 32 M100 70 C110 58 118 50 122 38 M100 58 C97 46 98 34 102 24" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round"/>
+      <g fill="var(--slate)" opacity="0.75">
+        <ellipse cx="70" cy="50" rx="10" ry="7"/>
+        <ellipse cx="132" cy="56" rx="11" ry="8"/>
+        <ellipse cx="84" cy="32" rx="9" ry="7"/>
+        <ellipse cx="122" cy="38" rx="10" ry="7"/>
+        <ellipse cx="102" cy="23" rx="12" ry="9"/>
+        <ellipse cx="100" cy="44" rx="14" ry="10"/>
+      </g>
+    </g>
+  </svg>
+</div></div>
+
+<section class="grid" id="film">
+  <div class="sec-head reveal">
+    <div class="h-left"><span class="sec-num">04</span><span class="label" data-i18n="lbl_moving">Moving Image</span></div>
+    <h2 data-i18n="h_film">Film</h2>
+  </div>
+
+  <div class="film-list reveal">
+    <div class="film-row">
+      <span class="n">i</span>
+      <span class="ft">When A Wind Blows Within Me</span>
+      <span class="fm"><a href="https://www.bilibili.com/video/BV1KULW6QE6K/" target="_blank" rel="noopener">Experimental Documentary · Prod / Dir / Camera / Edit · 2026 ↗</a></span>
+    </div>
+    <div class="film-row">
+      <span class="n">ii</span>
+      <span class="ft">The Outstanding Lucy Chen</span>
+      <span class="fm"><a href="https://youtu.be/rjFj-Ik2pvA" target="_blank" rel="noopener">Documentary · Prod / Dir / Edit · 2023 ↗</a></span>
+    </div>
+    <div class="film-row">
+      <span class="n">iii</span>
+      <span class="ft">Beyond the Ocean</span>
+      <span class="fm"><a href="https://youtu.be/JO263sWHV38" target="_blank" rel="noopener">Documentary · Dir / Camera / Edit / Actor · 2024 ↗</a></span>
+    </div>
+    <div class="film-row">
+      <span class="n">iv</span>
+      <span class="ft">We See, And We?</span>
+      <span class="fm">BU Student Film · Producer · 2025</span>
+    </div>
+    <div class="film-row">
+      <span class="n">v</span>
+      <span class="ft">Blind Date</span>
+      <span class="fm">BU Student Film · Producer, Designer · 2025</span>
+    </div>
+  </div>
+
+  <div class="statement reveal">
+    <div class="st-label label" data-i18n-html="st_label">Notes on<br>Non-Fiction</div>
+    <div class="st-body">
+      <p data-i18n-html="st_body">The experimental documentary I'm making now withholds the human voice entirely — no dialogue, no narration, no interview. What remains is the recorded breath of the natural world. The absence of speech isn't a subtraction so much as a redirection: without it, what surfaces is the <em>organic, unmediated relationship between human existence and nature</em> — felt in sound, rather than explained in language.</p>
+    </div>
+    <figure class="st-image">
+      <img src="images/film-contact-sheet.jpg" alt="Contact sheet of stills">
+      <figcaption>Contact sheet</figcaption>
+    </figure>
+  </div>
+
+  <div class="stills reveal">
+    <div class="stills-head label" data-i18n="lbl_stills">Stills</div>
+    <div class="stills-hint" data-i18n="stills_hint">Drag to rotate &middot; click to enlarge</div>
+    <div class="carousel-stage" id="stillsStage">
+      <div class="carousel-spin" id="stillsSpin">
+        <figure class="carousel-face" data-cap="When A Wind Blows Within Me">
+          <img src="images/still-wind-01.jpg" alt="Still from When A Wind Blows Within Me">
+          <figcaption class="carousel-cap">When A Wind Blows Within Me</figcaption>
+        </figure>
+        <figure class="carousel-face" data-cap="When A Wind Blows Within Me">
+          <img src="images/still-wind-02.jpg" alt="Still from When A Wind Blows Within Me">
+          <figcaption class="carousel-cap">When A Wind Blows Within Me</figcaption>
+        </figure>
+        <figure class="carousel-face" data-cap="When A Wind Blows Within Me">
+          <img src="images/still-wind-03.jpg" alt="Still from When A Wind Blows Within Me">
+          <figcaption class="carousel-cap">When A Wind Blows Within Me</figcaption>
+        </figure>
+        <figure class="carousel-face" data-cap="The Outstanding Lucy Chen">
+          <img src="images/still-lucy-01.jpg" alt="Still from The Outstanding Lucy Chen">
+          <figcaption class="carousel-cap">The Outstanding Lucy Chen</figcaption>
+        </figure>
+        <figure class="carousel-face" data-cap="Beyond the Ocean">
+          <img src="images/still-ocean-01.jpg" alt="Still from Beyond the Ocean">
+          <figcaption class="carousel-cap">Beyond the Ocean</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="grid"><div class="tree-divider reveal" aria-hidden="true">
+  <svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="100" y1="120" x2="100" y2="72" stroke="var(--ink)" stroke-width="2.4"/>
+    <g class="sway-branch">
+      <path d="M100 78 C88 66 78 60 70 50 M100 84 C112 72 122 66 132 56 M100 66 C92 54 86 44 84 32 M100 70 C110 58 118 50 122 38 M100 58 C97 46 98 34 102 24" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round"/>
+      <g fill="var(--slate)" opacity="0.75">
+        <ellipse cx="70" cy="50" rx="10" ry="7"/>
+        <ellipse cx="132" cy="56" rx="11" ry="8"/>
+        <ellipse cx="84" cy="32" rx="9" ry="7"/>
+        <ellipse cx="122" cy="38" rx="10" ry="7"/>
+        <ellipse cx="102" cy="23" rx="12" ry="9"/>
+        <ellipse cx="100" cy="44" rx="14" ry="10"/>
+      </g>
+    </g>
+  </svg>
+</div></div>
+
+<section class="grid" id="photography">
+  <div class="sec-head reveal">
+    <div class="h-left"><span class="sec-num">05</span><span class="label" data-i18n="lbl_stillframes">Still Frames</span></div>
+    <h2 data-i18n="h_photography">Photography</h2>
+  </div>
+
+  <div class="ph-group reveal">
+    <div class="ph-group-label"><span class="gl">City</span><span class="gc">04</span></div>
+    <div class="hang">
+      <figure class="plate">
+        <img src="images/photo-city-01-mexico-market.jpg" alt="Street market, Mexico City">
+        <figcaption><span>Mexico City</span><span>01</span></figcaption>
+      </figure>
+      <figure class="plate">
+        <img src="images/photo-city-04-crescent-moon.jpg" alt="Crescent moon at dusk">
+        <figcaption><span>Crescent</span><span>02</span></figcaption>
+      </figure>
+      <figure class="plate sink">
+        <img src="images/photo-city-03-bridge-underside.jpg" alt="Bridge underside and city skyline at night">
+        <figcaption><span>Underside</span><span>03</span></figcaption>
+      </figure>
+      <figure class="plate">
+        <img src="images/photo-city-02-bridge-dusk.jpg" alt="Yangtze River Bridge at dusk, Nanjing">
+        <figcaption><span>Nanjing Bridge</span><span>04</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="ph-group reveal" style="margin-top:130px;">
+    <div class="ph-group-label"><span class="gl">Nature</span><span class="gc">06</span></div>
+    <div class="hang">
+      <figure class="plate">
+        <img src="images/photo-nature-02-waterfall.jpg" alt="Waterfall and bridge">
+        <figcaption><span>Falls</span><span>01</span></figcaption>
+      </figure>
+      <figure class="plate">
+        <img src="images/photo-nature-04-overlook.jpg" alt="Hillside overlooking a lake at dusk">
+        <figcaption><span>Overlook</span><span>02</span></figcaption>
+      </figure>
+      <figure class="plate">
+        <img src="images/photo-nature-03-coast.jpg" alt="Rocky coastline and waves">
+        <figcaption><span>Coast</span><span>03</span></figcaption>
+      </figure>
+      <figure class="plate sink">
+        <img src="images/photo-nature-10-landscape.jpg" alt="Landscape">
+        <figcaption><span>Landscape</span><span>04</span></figcaption>
+      </figure>
+      <figure class="plate inset">
+        <img src="images/photo-nature-06-sea-cave.jpg" alt="Ocean from inside a sea cave">
+        <figcaption><span>Sea Cave</span><span>05</span></figcaption>
+      </figure>
+      <figure class="plate">
+        <img src="images/photo-nature-09-coast.jpg" alt="Coastal landscape">
+        <figcaption><span>Coast</span><span>06</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<div class="grid"><div class="tree-divider reveal" aria-hidden="true">
+  <svg viewBox="0 0 200 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <line x1="100" y1="120" x2="100" y2="72" stroke="var(--ink)" stroke-width="2.4"/>
+    <g class="sway-branch">
+      <path d="M100 78 C88 66 78 60 70 50 M100 84 C112 72 122 66 132 56 M100 66 C92 54 86 44 84 32 M100 70 C110 58 118 50 122 38 M100 58 C97 46 98 34 102 24" stroke="var(--ink)" stroke-width="1.4" stroke-linecap="round"/>
+      <g fill="var(--slate)" opacity="0.75">
+        <ellipse cx="70" cy="50" rx="10" ry="7"/>
+        <ellipse cx="132" cy="56" rx="11" ry="8"/>
+        <ellipse cx="84" cy="32" rx="9" ry="7"/>
+        <ellipse cx="122" cy="38" rx="10" ry="7"/>
+        <ellipse cx="102" cy="23" rx="12" ry="9"/>
+        <ellipse cx="100" cy="44" rx="14" ry="10"/>
+      </g>
+    </g>
+  </svg>
+</div></div>
+
+<section class="grid" id="skills">
+  <div class="sec-head reveal">
+    <div class="h-left"><span class="sec-num">06</span><span class="label" data-i18n="lbl_toolkit">Toolkit</span></div>
+    <h2 data-i18n="h_skills">Skills</h2>
+  </div>
+  <div class="sk-col reveal">
+    <div class="sk-label" data-i18n="sk_film">Film &amp; Post</div>
+    <div class="sk-list"><span>Premiere Pro</span><span>Final Cut Pro</span><span>After Effects</span><span>Audition</span></div>
+  </div>
+  <div class="sk-col reveal">
+    <div class="sk-label" data-i18n="sk_design">Design</div>
+    <div class="sk-list"><span>Photoshop</span><span>Canva</span><span>Xiumi</span></div>
+  </div>
+  <div class="sk-col reveal">
+    <div class="sk-label" data-i18n="sk_research">Research</div>
+    <div class="sk-list"><span>Film Criticism</span><span>Doc. Direction</span><span>Field Production</span></div>
+  </div>
+  <div class="sk-col reveal">
+    <div class="sk-label" data-i18n="sk_languages">Languages</div>
+    <div class="sk-list"><span>Mandarin</span><span>English</span><span>French</span><span>Japanese</span></div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="foot-grid">
+    <div class="foot-h reveal">
+      <h2 data-i18n-html="foot_h">Let's talk about a film, a photograph, <em>or both.</em></h2>
+    </div>
+    <div class="foot-contact reveal">
+      <a href="mailto:xintingchen@duke.edu">xintingchen@duke.edu</a>
+    </div>
+    <div class="foot-meta reveal">
+      <span data-i18n="foot_meta1">Violet Chen — Film Studies & Photography</span>
+      <span data-i18n="foot_meta2">Duke University · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose">Close ✕</button>
+  <figure>
+    <img id="lightboxImg" src="" alt="">
+    <figcaption id="lightboxCap"></figcaption>
+  </figure>
+</div>
+
+<script>
+  (function(){
+    var nav=document.getElementById('siteNav'),toggle=document.getElementById('navToggle'),links=document.getElementById('navLinks');
+    window.addEventListener('scroll',function(){nav.classList.toggle('scrolled',window.scrollY>40);});
+    toggle.addEventListener('click',function(){links.classList.toggle('open');toggle.classList.toggle('open');});
+    links.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){links.classList.remove('open');toggle.classList.remove('open');});});
+  })();
+
+  /* ambient music toggle — loops, off by default */
+  (function(){
+    var btn=document.getElementById('musicBtn');
+    var audio=document.getElementById('ambientAudio');
+    if(!btn||!audio)return;
+    var label=btn.querySelector('.music-label');
+    var playing=false;
+    btn.addEventListener('click',function(){
+      // 若还没有音频源，则不动作（等你上传音频后生效）
+      if(!audio.querySelector('source')&&!audio.src)return;
+      if(playing){
+        audio.pause();
+        btn.classList.remove('playing');
+        btn.setAttribute('aria-pressed','false');
+        if(label)label.setAttribute('data-i18n','music_off');
+      }else{
+        audio.volume=0.5;
+        var pr=audio.play();
+        if(pr&&pr.catch)pr.catch(function(){});
+        btn.classList.add('playing');
+        btn.setAttribute('aria-pressed','true');
+        if(label)label.setAttribute('data-i18n','music_on');
+      }
+      playing=!playing;
+      // 触发语言系统重新渲染该标签
+      if(window.__applyLang)window.__applyLang();
+    });
+  })();
+
+  /* language toggle EN / 中文 */
+  (function(){
+    var en={music_off:"Sound",music_on:"Playing"};
+    var zh={
+      nav_about:"关于",nav_cv:"简历",nav_writing:"写作",nav_film:"影像",nav_photo:"摄影",nav_skills:"技能",nav_contact:"联系",
+      hero_tagline:"以研究与镜头凝视亚洲离散——在迁徙、记忆与流动影像交汇之处。",
+      lbl_about:"关于",lbl_cv:"履历",lbl_screening:"观影笔记",lbl_moving:"活动影像",lbl_stillframes:"静帧",lbl_toolkit:"工具",
+      h_background:"背景",h_writing:"写作",h_film:"影像",h_photography:"摄影",h_skills:"技能",
+      about_h3:"在某个之间的位置观看、书写、拍摄。",
+      about_p1:"我研究亚洲离散电影。真正吸引我的，是那些在缝隙里诞生的影片——在你从何而来与最终落脚之处之间，在你从小说的语言与如今用来思考的语言之间。我一直在找这道缝隙落在银幕上的地方：一个抹不平的口音，一段不断打断当下的过往，一个关于离开、却始终放不下归返的故事。",
+      about_p2:"我拍照，大抵也是同一个理由。我拍的多半是自己路过的东西——车窗外的风景、一张挤满家人的餐桌、只住一晚的房间。这些照片问的往往和我研究里问的是同一件事，只是它们不作论证，只是看着。我从没把这两件事当成是分开的。它们都是在留意：人如何在一个又一个地方之间生活。",
+      k_focus:"研究方向",v_focus:"亚洲离散与跨国电影",
+      k_research:"研究兴趣",v_research:"电影研究、跨国主义、多语性、影片制作",
+      k_based:"所在地",v_based:"杜克大学，北卡罗来纳",
+      cv_education:"教育",cv_festivals:"影展与志愿",cv_association:"社团",
+      cv_duke_deg:"文学硕士，亚洲与中东批判研究。",
+      cv_duke_hon:"陈氏中华与华语文化纪念奖学金",
+      cv_bu_deg:"电影与媒体研究荣誉学士、影视理学学士。",
+      cv_bu_hon:"院长荣誉名单；电影与媒体研究学院奖",
+      cv_ff:"Full Frame 纪录片电影节前台与嘉宾接待，北卡达勒姆。",
+      cv_siff:"上海国际电影节亚洲新人奖接待；协助来访剧组与国际嘉宾。",
+      cv_gp:"副负责人。导演并剪辑关于跨文化交流的纪录片与短片；运营社团账号。",
+      lbl_stills:"剧照",stills_hint:"拖动旋转 · 点击放大",
+      st_label:"关于<br>非虚构的札记",
+      st_body:"我正在创作的这部实验纪录片，完全摒弃了人声——没有对白，没有旁白，没有采访。留下的，是自然world被录下的呼吸。语言的缺席与其说是一种删减，不如说是一次转向：正因如此，浮现出来的是<em>人的存在与自然之间那种有机而未经中介的关系</em>——以声音去感受，而非以语言去解释。",
+      sk_film:"影像与后期",sk_design:"设计",sk_research:"研究",sk_languages:"语言",
+      foot_h:"聊聊一部电影、一张照片，<em>或者两者皆可。</em>",
+      foot_meta1:"Violet Chen — 电影研究与摄影",foot_meta2:"杜克大学 · 2026",
+      music_off:"声音",music_on:"播放中",
+      wr_s1:"透过福柯的生命权力理论解读朴赞郁的过剩美学，本文认为影片将身体化为一处显影之地——新自由主义韩国的种种焦虑在此可见：健康成为阶级特权，而复仇则让死亡重新回到可被看见的位置。",
+      wr_s2:"探讨吴宇森风格化的暴力如何先强化男主角之间的同性社会纽带，又将其暴力地封闭——一种被悬置的电影快感，映照出香港在1997回归前夕的身份不安。",
+      wr_s3:"对比《致命罗密欧》与《密西西比马萨拉》，本文将空间视为一种种族技术——揭示城市监控如何封闭跨种族欲望，而去中心化了白人性的乡村南方，又如何为情欲与跨种族联盟腾出空间。",
+      wr_s4:"论好莱坞对亚洲女性角色的过度性化，借萨义德的东方主义加以解读。",
+      wr_s5:"论亚洲男性角色的种族去势，以及李安与格雷格·荒木如何迎合或颠覆之。"
+    };
+    var btn=document.getElementById('langToggle');
+    if(!btn)return;
+    // 保存英文原文
+    var els=document.querySelectorAll('[data-i18n],[data-i18n-html]');
+    els.forEach(function(el){
+      if(el.hasAttribute('data-i18n'))el.setAttribute('data-en',el.textContent);
+      else el.setAttribute('data-en',el.innerHTML);
+    });
+    var lang='en';
+    function apply(l){
+      els.forEach(function(el){
+        var key=el.getAttribute('data-i18n')||el.getAttribute('data-i18n-html');
+        var isHtml=el.hasAttribute('data-i18n-html');
+        if(l==='zh'&&zh[key]!==undefined){
+          if(isHtml)el.innerHTML=zh[key];else el.textContent=zh[key];
+        }else if(en[key]!==undefined){
+          if(isHtml)el.innerHTML=en[key];else el.textContent=en[key];
+        }else{
+          if(isHtml)el.innerHTML=el.getAttribute('data-en');else el.textContent=el.getAttribute('data-en');
+        }
+      });
+      document.documentElement.lang=(l==='zh')?'zh':'en';
+      btn.textContent=(l==='zh')?'EN':'中文';
+      lang=l;
+      try{localStorage.setItem('violet_lang',l);}catch(e){}
+    }
+    window.__applyLang=function(){apply(lang);};
+    var saved=null;try{saved=localStorage.getItem('violet_lang');}catch(e){}
+    if(saved==='zh')apply('zh');
+    btn.addEventListener('click',function(){apply(lang==='en'?'zh':'en');});
+  })();
+  (function(){
+    var els=document.querySelectorAll('.reveal');
+    var obs=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:0.1});
+    els.forEach(function(el){obs.observe(el);});
+  })();
+
+  /* nature ambient — drifting leaves + occasional birds */
+  (function(){
+    if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    var field=document.getElementById('leafField');
+    if(!field)return;
+
+    // leaf shapes (simple SVG paths), tinted with theme greens
+    var greens=['#3E6B47','#5E7A4E','#7E8B7A','#4A5A4A'];
+    function leafSVG(color){
+      return '<svg width="20" height="20" viewBox="0 0 20 20" fill="none">'+
+        '<path d="M10 1 C15 5 18 12 10 19 C2 12 5 5 10 1 Z" fill="'+color+'" opacity="0.85"/>'+
+        '<path d="M10 3 L10 17" stroke="'+color+'" stroke-width="0.6" opacity="0.5"/></svg>';
+    }
+    function spawnLeaf(){
+      var wrap=document.createElement('div');
+      wrap.className='leaf';
+      var size=0.6+Math.random()*0.9;
+      var dur=9+Math.random()*10;
+      var startX=Math.random()*100;
+      wrap.style.left=startX+'vw';
+      wrap.style.transform='scale('+size+')';
+      wrap.style.animation='leaffall '+dur+'s linear forwards';
+      var inner=document.createElement('div');
+      inner.className='sway';
+      inner.innerHTML=leafSVG(greens[Math.floor(Math.random()*greens.length)]);
+      inner.style.animationDuration=(3+Math.random()*3)+'s';
+      wrap.appendChild(inner);
+      field.appendChild(wrap);
+      setTimeout(function(){wrap.remove();},dur*1000+200);
+    }
+    // steady gentle rain of leaves
+    for(var i=0;i<5;i++){setTimeout(spawnLeaf,i*1400);}
+    setInterval(spawnLeaf,2600);
+
+    // birds: a small flock crosses now and then
+    function birdSVG(){
+      return '<svg width="26" height="14" viewBox="0 0 26 14" fill="none">'+
+        '<path class="wing wing-l" d="M13 7 C9 2 5 3 1 6" stroke="#3E6B47" stroke-width="1.4" stroke-linecap="round"/>'+
+        '<path class="wing wing-r" d="M13 7 C17 2 21 3 25 6" stroke="#3E6B47" stroke-width="1.4" stroke-linecap="round"/></svg>';
+    }
+    function flock(){
+      var host=document.querySelector('.hero')||document.body;
+      var n=2+Math.floor(Math.random()*3);
+      for(var k=0;k<n;k++){
+        (function(k){
+          var b=document.createElement('div');
+          b.className='bird-flight';
+          var top=8+Math.random()*26;
+          var dur=13+Math.random()*7;
+          b.style.top=top+'vh';
+          b.style.animation='birdcross '+dur+'s linear forwards';
+          b.style.animationDelay=(k*0.5)+'s';
+          var inner=document.createElement('div');
+          inner.className='bird';
+          inner.style.transform='scale('+(0.7+Math.random()*0.5)+')';
+          inner.innerHTML=birdSVG();
+          b.appendChild(inner);
+          document.body.appendChild(b);
+          setTimeout(function(){b.remove();},dur*1000+k*500+400);
+        })(k);
+      }
+    }
+    setTimeout(flock,3000);
+    setInterval(flock,16000);
+  })();
+
+  /* stills 3d carousel — vanilla port of the drag-spin cylinder */
+  (function(){
+    var stage=document.getElementById('stillsStage');
+    if(!stage)return;
+    var spin=document.getElementById('stillsSpin');
+    var faces=[].slice.call(spin.querySelectorAll('.carousel-face'));
+    var n=faces.length;
+    var reduce=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+    function faceWidth(){return window.innerWidth<=640?276:408;}
+    function radius(){return Math.round((faceWidth()/2)/Math.tan(Math.PI/n))+40;}
+    function layout(){
+      var r=radius();
+      faces.forEach(function(f,i){
+        f.style.transform='rotateY('+(i*(360/n))+'deg) translateZ('+r+'px)';
+      });
+    }
+    layout();
+    window.addEventListener('resize',layout);
+
+    var angle=0, vel=0, dragging=false, lastX=0, moved=0, raf=null, autoSpin=!reduce;
+    function render(){spin.style.transform='rotateY('+angle+'deg)';}
+    render();
+
+    function loop(){
+      if(!dragging){
+        if(Math.abs(vel)>0.02){angle+=vel;vel*=0.94;}
+        else if(autoSpin){angle+=0.11;}
+      }
+      render();
+      raf=requestAnimationFrame(loop);
+    }
+    raf=requestAnimationFrame(loop);
+
+    function onDown(x){dragging=true;autoSpin=false;lastX=x;moved=0;spin.classList.add('grabbing');}
+    function onMove(x){if(!dragging)return;var dx=x-lastX;lastX=x;moved+=Math.abs(dx);angle+=dx*0.35;vel=dx*0.35;}
+    function onUp(){if(!dragging)return;dragging=false;spin.classList.remove('grabbing');}
+
+    spin.addEventListener('mousedown',function(e){onDown(e.clientX);e.preventDefault();});
+    window.addEventListener('mousemove',function(e){onMove(e.clientX);});
+    window.addEventListener('mouseup',onUp);
+    spin.addEventListener('touchstart',function(e){onDown(e.touches[0].clientX);},{passive:true});
+    window.addEventListener('touchmove',function(e){if(dragging){onMove(e.touches[0].clientX);}},{passive:true});
+    window.addEventListener('touchend',onUp);
+
+    /* lightbox */
+    var lb=document.getElementById('lightbox'),lbImg=document.getElementById('lightboxImg'),lbCap=document.getElementById('lightboxCap'),lbClose=document.getElementById('lightboxClose');
+    function openLB(src,cap){lbImg.src=src;lbImg.alt=cap;lbCap.textContent=cap;lb.classList.add('open');autoSpin=false;}
+    function closeLB(){lb.classList.remove('open');if(!reduce)autoSpin=true;}
+    faces.forEach(function(f){
+      f.addEventListener('click',function(){
+        if(moved>6)return; // was a drag, not a click
+        var img=f.querySelector('img');
+        openLB(img.src,f.getAttribute('data-cap'));
+      });
+    });
+    lbClose.addEventListener('click',closeLB);
+    lb.addEventListener('click',function(e){if(e.target===lb)closeLB();});
+    window.addEventListener('keydown',function(e){if(e.key==='Escape')closeLB();});
+  })();
+
+  (function(){
+    var CHARS="_!X$0-+*#";
+    function rnd(prev){var c;do{c=CHARS[Math.floor(Math.random()*CHARS.length)];}while(c===prev);return c;}
+    function decode(el,opts){
+      var text=el.getAttribute('data-text'), speed=opts.speed||34, delay=opts.delay||0;
+      var phase=1, step=0, timer=null;
+      function frame(){
+        var chars=[], i;
+        if(phase===1){
+          var len=Math.min(step+1,text.length);
+          for(i=0;i<len;i++){chars.push(rnd(i>0?chars[i-1]:undefined));}
+          for(i=len;i<text.length;i++){chars.push('\u00A0');}
+          el.textContent=chars.join('');
+          if(step<text.length*2-1){step++;}else{phase=2;step=0;}
+        }else{
+          var revealed=Math.floor(step/2);
+          for(i=0;i<revealed&&i<text.length;i++){chars.push(text[i]);}
+          if(revealed<text.length){chars.push(step%2===0?'_':rnd());}
+          for(i=chars.length;i<text.length;i++){chars.push(rnd());}
+          el.textContent=chars.join('');
+          if(step<text.length*2-1){step++;}else{el.textContent=text;clearInterval(timer);return;}
+        }
+      }
+      el.textContent='\u00A0'.repeat(text.length);
+      setTimeout(function(){timer=setInterval(frame,speed);},delay);
+    }
+    var targets=document.querySelectorAll('h1 .decode');
+    targets.forEach(function(el,i){decode(el,{speed:55,delay:i*420+300});});
+    var subs=document.querySelectorAll('.decode-sub');
+    var titleDone=targets.length*420+300+700;
+    subs.forEach(function(el,i){decode(el,{speed:55,delay:titleDone+i*300});});
+  })();
+</script>
+
+</body>
+</html>
